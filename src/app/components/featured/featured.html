@@ -1,0 +1,29 @@
+<div class="\ px-6 py-16 bg-white">
+  <div class="flex flex-col items-center mb-12">
+    <span class="text-[11px] font-bold tracking-widest uppercase bg-zinc-100 text-zinc-800 px-3 py-1 rounded-full mb-3">
+      Curated Collection
+    </span>
+    <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight text-zinc-900">
+      Featured Products
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full">
+    @for (product of products(); track product.id) {
+      <div class="group flex flex-col h-full bg-white border border-zinc-100 p-4 transition-all hover:shadow-xl hover:border-zinc-300 relative">
+        <div class="w-full aspect-square bg-zinc-50 flex items-center justify-center p-6 overflow-hidden relative">
+          <img [src]="product.image" [alt]="product.title" class="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105">
+        </div>
+        <div class="flex flex-col flex-grow pt-4">
+          <span class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold mb-1 block">{{ product.category }}</span>
+          <h3 class="text-zinc-900 font-bold text-sm line-clamp-2 tracking-tight mb-2 h-10">{{ product.title }}</h3>
+          <div class="mt-auto pt-3 flex items-center justify-between border-t border-zinc-50">
+            <span class="text-lg font-black text-zinc-900">${{ product.price | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <p class="text-center text-zinc-400 col-span-4">No products found.</p>
+    }
+  </div>
+</div>

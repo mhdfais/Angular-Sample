@@ -1,0 +1,15 @@
+<input [(ngModel)]="newUser" type="text" placeholder="enter your name" name="" id="">
+<button (click)="addUser()">Add user</button>
+
+<h1 class="mt-20">users list</h1>
+<ul class="mt-5">
+    <li *ngFor="let user of users" class="p-2 border-b">
+        {{user}}
+    </li>
+</ul>
+
+<h1 class="text-5xl mt-10">Counter</h1>
+<h3 class="text-3xl">{{num}}</h3>
+<button (click)="increase()" class="border p-2">+</button>
+<button (click)="decrease()" class="border p-2">-</button>
+<button (click)="reset()" class="border p-2">reset</button>
