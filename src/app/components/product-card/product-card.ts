@@ -3,11 +3,11 @@ import { Product } from '../../models/product';
 import { DecimalPipe } from '@angular/common';
 
 @Component({
-  selector: 'app-featured',
+  selector: 'app-product-card',
   imports: [DecimalPipe],
-  templateUrl: './featured.html',
-  styleUrl: './featured.css',
+  templateUrl: './product-card.html',
+  styleUrl: './product-card.css',
 })
-export class Featured {
-  products=input<Product[]>([])
+export class ProductCard {
+  product=input.required<Product>()
 }

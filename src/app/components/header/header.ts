@@ -3,7 +3,7 @@ import { RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLinkActive],
+  imports: [],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
